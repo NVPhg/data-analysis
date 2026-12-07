@@ -7,6 +7,8 @@ Repo ôn tập cho bài thi gồm **2 phần**:
    - **Bằng pandas**: tạo bảng (DataFrame), ràng buộc, quan hệ, truy vấn đơn, JOIN (`merge`), GROUP BY (`groupby`).
 2. **Lập trình Python**: load dữ liệu, thống kê, tạo cột mới, chuyển kiểu, correlation, histogram, bar/pie, heatmap, groupby/filter, giải thích biểu đồ, tiền xử lý, Logistic Regression, Linear Regression
 
+> **Có đề mới + data mới?** Đọc [`HUONG_DAN_DE_MOI.md`](HUONG_DAN_DE_MOI.md): sửa file nào, dòng nào cho từng dạng đề (SQL, EDA kiểu Iris, Python tổng quát, CSDL bằng pandas).
+
 ### Đề mẫu Practice 01 (Sales DB + Iris) ↔ file
 
 | Đề | File |
@@ -41,6 +43,7 @@ Mọi file đã được chạy thử trên **2 bộ dữ liệu khác nhau** (`
 | c) Hồi quy: **Linear Regression** (đơn + bội, MAE, MSE, RMSE, R²) | `10_linear_regression.py` |
 | **SQL thật** (T-SQL): tạo DB/bảng/PK/FK, 10 câu truy vấn; chạy thử trên SQLite | `sql/*.sql` + `db_3_sql_exam.py` |
 | EDA bộ Iris (Part 2 đề Practice 01), file tự chứa | `iris_eda.py`, `iris_notebook.ipynb` (tự sinh) |
+| EDA dạng Question 1→5 cho **bộ dữ liệu bất kỳ** (chỉ sửa khối CẤU HÌNH đầu file) | `eda_template.py` |
 | Chạy tất cả db_1, db_2, db_3, 01→10, iris_eda một lần | `run_all.py` |
 | **1 file duy nhất** chứa mọi thứ (tự sinh) | `exam_all_in_one.py` |
 | Notebook Jupyter (tự sinh) | `exam_notebook.ipynb` |

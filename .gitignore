@@ -7,3 +7,5 @@ outputs/*
 .DS_Store
 .venv/
 .idea/
+# Đáp án đề luyện (không đưa lên GitHub để AI không đọc được)
+practice_*/answer_key/
