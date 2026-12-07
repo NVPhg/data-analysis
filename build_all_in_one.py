@@ -1,6 +1,7 @@
 """
 Sinh tự động 2 file từ các file db_1, db_2, 01 -> 10:
   - exam_notebook.ipynb : notebook Jupyter, mỗi khối '# %%' là 1 cell
+  - iris_notebook.ipynb : notebook cho Part 2 (Iris), sinh từ iris_eda.py
   - exam_all_in_one.py  : 1 file .py DUY NHẤT, tự chứa (gộp config + utils + preprocess + db_1, db_2, 01..10)
 Chạy lại sau khi sửa bất kỳ file nào:  python build_all_in_one.py
 """
@@ -65,6 +66,14 @@ nb = {"cells": [to_cell(k, s) for k, s in nb_cells],
 with open(os.path.join(HERE, "exam_notebook.ipynb"), "w", encoding="utf-8") as f:
     json.dump(nb, f, ensure_ascii=False, indent=1)
 
+# Notebook riêng cho Part 2 (Iris): iris_eda.py tự chứa nên tách cell trực tiếp
+iris_cells = [("code", "%matplotlib inline")]
+for kind, src in split_cells(read("iris_eda.py")):
+    iris_cells.append((kind, f"# Iris EDA - Practice 01, Part 2\n```\n{src}\n```" if kind == "markdown" else src))
+iris_nb = dict(nb, cells=[to_cell(k, s_) for k, s_ in iris_cells])
+with open(os.path.join(HERE, "iris_notebook.ipynb"), "w", encoding="utf-8") as f:
+    json.dump(iris_nb, f, ensure_ascii=False, indent=1)
+
 # ---------------------------------------------------------------- ALL-IN-ONE .py
 cfg = read("config.py")
 cfg_body = re.sub(r'^\s*""".*?"""\s*', "", cfg, flags=re.S)
@@ -88,4 +97,5 @@ for s in SCRIPTS:
 with open(os.path.join(HERE, "exam_all_in_one.py"), "w", encoding="utf-8") as f:
     f.write("\n".join(out))
 
-print("Đã tạo exam_notebook.ipynb (%d cell) và exam_all_in_one.py" % len(nb_cells))
+print("Đã tạo exam_notebook.ipynb (%d cell), iris_notebook.ipynb (%d cell) và exam_all_in_one.py"
+      % (len(nb_cells), len(iris_cells)))

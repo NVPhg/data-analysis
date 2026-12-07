@@ -1,9 +1,22 @@
-# Ôn thi Phân tích dữ liệu bằng Python (pandas, seaborn, sklearn)
+# Ôn thi Phân tích dữ liệu: SQL + Python (pandas, seaborn, sklearn)
 
-Repo ôn tập cho bài thi gồm **2 phần**, tất cả đều làm bằng **Python** (không dùng SQL hay R):
+Repo ôn tập cho bài thi gồm **2 phần**:
 
-1. **Cơ sở dữ liệu bằng pandas**: tạo bảng (DataFrame), ràng buộc, quan hệ, truy vấn đơn, JOIN (`merge`), GROUP BY (`groupby`)
+1. **Cơ sở dữ liệu**
+   - **SQL thật** (SQL Server / T-SQL): `CREATE DATABASE/TABLE`, PK, FK, CHECK, JOIN, GROUP BY, HAVING, subquery. Nằm trong thư mục `sql/`.
+   - **Bằng pandas**: tạo bảng (DataFrame), ràng buộc, quan hệ, truy vấn đơn, JOIN (`merge`), GROUP BY (`groupby`).
 2. **Lập trình Python**: load dữ liệu, thống kê, tạo cột mới, chuyển kiểu, correlation, histogram, bar/pie, heatmap, groupby/filter, giải thích biểu đồ, tiền xử lý, Logistic Regression, Linear Regression
+
+### Đề mẫu Practice 01 (Sales DB + Iris) ↔ file
+
+| Đề | File |
+|---|---|
+| **Part 1, câu 1**: tạo database, bảng Employees / Customers / Products / Orders / OrderDetails, PK, FK | `sql/1_create_database.sql` |
+| Dữ liệu mẫu để chạy thử (có sẵn các trường hợp bẫy: khách 0 đơn, sản phẩm chưa bán, discount đúng 10%) | `sql/2_insert_sample_data.sql` |
+| **Part 1, Q1 → Q10**: đơn năm 2023, LEFT JOIN đếm 0, top 5, doanh thu theo nhân viên, discount > 10%, doanh thu theo tháng, IN, NOT EXISTS, AOV theo nước, hóa đơn | `sql/3_queries.sql` |
+| Chạy thử toàn bộ SQL **không cần cài SQL Server** (chạy trên SQLite có sẵn trong Python, tự kiểm tra kết quả) | `db_3_sql_exam.py` |
+| **Part 2, Question 1 → 5** (Iris EDA): load_iris, tail, min/max, missing, hàm map nhãn + `apply`, `value_counts`, bin theo phân vị, mean/median/mode, heatmap, eta / Cramér's V, `groupby`, count/pie, KDE, strip/box/violin với `hue` | `iris_eda.py` / `iris_notebook.ipynb` |
+| Dữ liệu Iris dạng CSV (đặt `SOURCE = "csv"` trong `iris_eda.py`) | `data/Iris.csv` |
 
 Mọi file đã được chạy thử trên **2 bộ dữ liệu khác nhau** (`data/students.csv` và một bộ churn có cột `Yes/No`, dấu `;`, số lưu dạng chữ), và không có lỗi.
 
@@ -26,7 +39,9 @@ Mọi file đã được chạy thử trên **2 bộ dữ liệu khác nhau** (`
 | a) Tiền xử lý: missing, chuẩn hóa, mã hóa biến phân loại, train/test split | `08_preprocessing.py` (+ hàm dùng chung `preprocess.py`) |
 | b) Phân lớp: **Logistic Regression** (accuracy, precision, recall, F1, confusion matrix, ROC) | `09_logistic_regression.py` |
 | c) Hồi quy: **Linear Regression** (đơn + bội, MAE, MSE, RMSE, R²) | `10_linear_regression.py` |
-| Chạy tất cả db_1, db_2, 01→10 một lần | `run_all.py` |
+| **SQL thật** (T-SQL): tạo DB/bảng/PK/FK, 10 câu truy vấn; chạy thử trên SQLite | `sql/*.sql` + `db_3_sql_exam.py` |
+| EDA bộ Iris (Part 2 đề Practice 01), file tự chứa | `iris_eda.py`, `iris_notebook.ipynb` (tự sinh) |
+| Chạy tất cả db_1, db_2, db_3, 01→10, iris_eda một lần | `run_all.py` |
 | **1 file duy nhất** chứa mọi thứ (tự sinh) | `exam_all_in_one.py` |
 | Notebook Jupyter (tự sinh) | `exam_notebook.ipynb` |
 | Cấu hình: **file duy nhất cần sửa khi đổi dữ liệu** | `config.py` |
@@ -59,10 +74,20 @@ python run_all.py
 python db_2_queries_join_groupby.py
 ```
 
+```bash
+python db_3_sql_exam.py
+```
+
+```bash
+python iris_eda.py
+```
+
+- Trên **SQL Server (SSMS)**: mở và chạy lần lượt `sql/1_create_database.sql` → `sql/2_insert_sample_data.sql` → `sql/3_queries.sql` (bôi đen từng câu rồi F5).
+
 - Mỗi file chia khối bằng `# %%`. Trong **VS Code / Spyder / PyCharm** có thể chạy từng khối (Shift+Enter / Ctrl+Enter).
 - Jupyter: mở `exam_notebook.ipynb` (phải nằm cùng thư mục với `config.py`).
 - `SHOW_PLOTS = False` trong `config.py` thì chỉ lưu ảnh, không bật cửa sổ.
-- Sửa file db_1, db_2, 01→10 xong thì chạy `python build_all_in_one.py` để cập nhật notebook và file all-in-one.
+- Sửa file db_1, db_2, db_3, 01→10, iris_eda.py xong thì chạy `python build_all_in_one.py` để cập nhật các notebook và file all-in-one.
 
 ---
 
@@ -126,6 +151,24 @@ Code **tự xử lý**:
 
 **Tiền xử lý**: fit scaler/encoder **chỉ trên train**, rồi `transform` test. StandardScaler cho z = (x − mean) / std; MinMaxScaler đưa về [0, 1]. One-hot dùng cho biến định danh, label encoding dùng cho biến thứ bậc hoặc target.
 
+**SQL (T-SQL) - các mẫu hay gặp**:
+
+| Việc cần làm | SQL |
+|---|---|
+| Tạo bảng + PK | `CREATE TABLE T (ID INT NOT NULL, ..., CONSTRAINT PK_T PRIMARY KEY (ID))` |
+| Khóa ngoại | `CONSTRAINT FK_Con_Cha FOREIGN KEY (ChaID) REFERENCES Cha (ChaID)` (tạo bảng cha trước) |
+| Lọc theo năm | `WHERE YEAR(OrderDate) = 2023` hoặc `OrderDate >= '2023-01-01' AND OrderDate < '2024-01-01'` |
+| Đếm kể cả nhóm 0 bản ghi | `FROM Cha LEFT JOIN Con ... COUNT(Con.ID)` (không dùng `COUNT(*)`) |
+| Top N | `SELECT TOP 5 ... ORDER BY x DESC` (MySQL: `... LIMIT 5`) |
+| Đếm đơn khi đã join chi tiết | `COUNT(DISTINCT o.OrderID)` |
+| Điều kiện sau khi nhóm | `GROUP BY ... HAVING COUNT(*) >= 1` |
+| Không xuất hiện ở bảng kia | `WHERE NOT EXISTS (SELECT 1 FROM Con WHERE Con.ID = Cha.ID)` (tránh `NOT IN` khi có NULL) |
+| Theo tháng | `GROUP BY YEAR(d), MONTH(d)` |
+| Làm tròn / tránh chia nguyên | `CAST(ROUND(SUM(x) * 1.0 / COUNT(...), 2) AS DECIMAL(12, 2))` |
+
+- Mọi cột không nằm trong hàm gộp (`SUM`, `COUNT`...) ở `SELECT` phải có trong `GROUP BY`.
+- Thứ tự viết: `SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY`.
+
 **CSDL bằng pandas**:
 
 | Việc cần làm | pandas |
@@ -164,7 +207,7 @@ Code **tự xử lý**:
    - `DROP_COLS`: ID, tên người, text tự do, cột ngày
    - `CLASS_DROP` / `REG_DROP`: các cột **suy ra trực tiếp từ target** (data leakage). Ví dụ `passed` tính từ `final_score`, nên khi dự báo `final_score` phải bỏ `passed` và ngược lại.
    - `CONCAT_COLS` (2 cột chữ để ghép), `CATEGORY_COL` (cột phân loại 2–10 giá trị), `NUMERIC_COL` (cột số chính)
-3. Nếu đề cho **nhiều bảng** (nhiều file CSV) và yêu cầu join/group by: làm theo mẫu `db_2_queries_join_groupby.py` (đọc từng file bằng `load_data("data/x.csv")`, rồi `merge`, `groupby`). Kiểm tra ràng buộc bằng các hàm `check_*` trong `db_1_tables_constraints.py`.
+3. Nếu đề yêu cầu **viết câu lệnh SQL**: sửa/thêm vào `sql/1_create_database.sql`, `sql/3_queries.sql` (T-SQL), thêm dữ liệu mẫu vào `sql/2_insert_sample_data.sql`, rồi chạy `python db_3_sql_exam.py` để kiểm tra (nhớ cập nhật `QUERY_TITLES` và phần tự kiểm tra nếu số câu khác 10). Nếu đề cho **nhiều bảng** (nhiều file CSV) và yêu cầu join/group by bằng Python: làm theo mẫu `db_2_queries_join_groupby.py` (đọc từng file bằng `load_data("data/x.csv")`, rồi `merge`, `groupby`). Kiểm tra ràng buộc bằng các hàm `check_*` trong `db_1_tables_constraints.py`.
 4. Nếu đề yêu cầu **cột/công thức cụ thể** (ví dụ "tạo cột BMI", "bin tuổi thành 4 nhóm", "lọc khách hàng > 50 tuổi ở Hà Nội") thì thêm vào đúng file tương ứng (bảng ở mục 1), theo đúng mẫu có sẵn. Các ví dụ cụ thể đã được viết sẵn trong comment `# Ví dụ: ...`.
 5. Kiểm tra bằng `python run_all.py`. Lệnh này phải in `KẾT QUẢ: TẤT CẢ OK`.
 6. Sửa xong thì chạy `python build_all_in_one.py` để đồng bộ `exam_all_in_one.py` và `exam_notebook.ipynb`.
@@ -172,7 +215,8 @@ Code **tự xử lý**:
 ### Quy ước code (giữ nguyên khi sửa)
 
 - Python 3.8+, chỉ dùng: `pandas, numpy, matplotlib, seaborn, scikit-learn` (máy thi **không có mạng**, không cài thêm gì).
-- **Không dùng SQL / sqlite / R.** Phần CSDL (tạo bảng, ràng buộc, join, group by) làm hoàn toàn bằng pandas (`db_1_…`, `db_2_…`).
+- Câu hỏi **SQL** viết bằng T-SQL trong `sql/` (chỉ dùng hàm chạy được cả trên SQL Server và SQLite, hoặc thêm hàm vào `connect()` trong `db_3_sql_exam.py`). Câu hỏi CSDL **bằng Python** làm bằng pandas (`db_1_…`, `db_2_…`). Không dùng R.
+- Đề EDA trên Iris: sửa `iris_eda.py` (file tự chứa, không phụ thuộc `config.py`).
 - Comment và print bằng **tiếng Việt**, mỗi kết quả có dòng `GIẢI THÍCH:`.
 - Biểu đồ: tạo `fig, ax = plt.subplots(...)`, rồi gọi `show_or_save(fig, "ten_file")` (trong `utils.py`).
 - Model dùng `Pipeline([("pre", build_preprocessor(nums, cats)), ("clf"/"reg", ...)])` lấy từ `preprocess.py`. X/y lấy bằng `prepare_xy(df, target, extra_drop=...)`.
