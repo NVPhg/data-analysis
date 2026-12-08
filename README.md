@@ -11,6 +11,8 @@ Repo ôn tập cho bài thi gồm **2 phần**:
 
 ### Đề mẫu Practice 01 (Sales DB + Iris) ↔ file
 
+File đề gốc: [`de thi/Practice 01.pdf`](<de thi/Practice 01.pdf>)
+
 | Đề | File |
 |---|---|
 | **Part 1, câu 1**: tạo database, bảng Employees / Customers / Products / Orders / OrderDetails, PK, FK | `sql/1_create_database.sql` |
